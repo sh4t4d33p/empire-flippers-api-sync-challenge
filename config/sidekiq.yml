@@ -1,0 +1,12 @@
+:concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 5) %>
+:queues:
+  - default
+
+:scheduler:
+  :enabled: true
+  :schedule:
+    daily_marketplace_sync:
+      cron: <%= ENV.fetch("DAILY_MARKETPLACE_SYNC_CRON", "0 0 * * *") %>
+      class: "DailyMarketplaceSyncJob"
+      queue: default
+      description: "Import Empire Flippers listings and sync HubSpot deals once per day"
